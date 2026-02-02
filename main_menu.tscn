@@ -1,0 +1,104 @@
+[gd_scene load_steps=8 format=3 uid="uid://bs0qm1w38n01t"]
+
+[ext_resource type="Texture2D" uid="uid://brsitte0441md" path="res://logo.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://cppsc558gtcst" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="FontFile" uid="uid://d3xbf7le6qgyb" path="res://pixelatedczs.ttf" id="3_fu7sn"]
+[ext_resource type="AudioStream" uid="uid://0phrsun5y5mq" path="res://boss_soundtrack.mp3" id="4_jix8l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
+bg_color = Color(0.366595, 0.366595, 0.366594, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glbon"]
+bg_color = Color(0.364706, 0.364706, 0.364706, 1)
+
+[node name="main menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.68078, 1.68078)
+script = ExtResource("1_7vrkn")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1157.0
+offset_bottom = 648.0
+color = Color(0.627451, 0.152941, 0.811765, 1)
+
+[node name="Logo" type="Sprite2D" parent="."]
+position = Vector2(576, 216)
+scale = Vector2(2.65699, 2.65699)
+texture = ExtResource("1_06t4h")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 390.357
+offset_top = 419.0
+offset_right = 533.357
+offset_bottom = 485.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 618.357
+offset_top = 419.0
+offset_right = 761.357
+offset_bottom = 485.0
+color = Color(0, 0, 0, 1)
+
+[node name="play button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 395.357
+offset_top = 424.0
+offset_right = 528.357
+offset_bottom = 481.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/focus = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_jix8l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_glbon")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+text = "PLAY"
+
+[node name="quit button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 623.822
+offset_top = 424.0
+offset_right = 756.822
+offset_bottom = 481.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/focus = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_jix8l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_glbon")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+text = "QUIT"
+
+[node name="music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_jix8l")
+autoplay = true
+
+[connection signal="pressed" from="play button" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="quit button" to="." method="_on_quit_button_pressed"]
+[connection signal="finished" from="music" to="." method="_on_music_finished"]

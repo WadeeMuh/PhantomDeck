@@ -1,0 +1,226 @@
+[gd_scene load_steps=27 format=3 uid="uid://b0vputrsau53a"]
+
+[ext_resource type="Script" uid="uid://bhobd8y4ip781" path="res://ghost.gd" id="1_6attn"]
+[ext_resource type="Texture2D" uid="uid://2v0js2j5buv" path="res://characters/ghost_spritesheet.png" id="1_v5pp4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6attn"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obmiq"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtt71"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjq22"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hiw70"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw18l"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jh1f"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa7oq"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc3kp"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqjpw"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wacvi"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neao1"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(96, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pguw"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_702ga"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0t02"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fo3v"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecrtm"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwi00"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(32, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbwce"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xrht"]
+atlas = ExtResource("1_v5pp4")
+region = Rect2(96, 224, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7cr1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6attn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obmiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtt71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjq22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hiw70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw18l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jh1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa7oq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yc3kp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqjpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wacvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_neao1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pguw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_702ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0t02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fo3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ecrtm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwi00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbwce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xrht")
+}],
+"loop": true,
+"name": &"default",
+"speed": 11.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6attn"]
+radius = 1984.02
+
+[sub_resource type="Gradient" id="Gradient_6attn"]
+offsets = PackedFloat32Array(0, 0.733766)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_obmiq"]
+gradient = SubResource("Gradient_6attn")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="ghost" type="CharacterBody2D"]
+z_index = 2
+platform_floor_layers = 0
+script = ExtResource("1_6attn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.81699, 0.81699)
+sprite_frames = SubResource("SpriteFrames_t7cr1")
+autoplay = "default"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+visible = false
+scale = Vector2(0.81699, 0.81699)
+polygon = PackedVector2Array(-4, -13, 5, -13, 5, -12, 6, -12, 6, -11, 7, -11, 7, -9, 8, -9, 8, -6, 9, -6, 9, -1, 10, -1, 10, 1, 10, 4, 10, 7, 10, 11, 10, 14, 9, 14, 9, 15, 5, 15, 5, 14, 4, 14, 4, 13, 3, 13, 3, 14, 2, 14, 2, 15, -1, 15, -1, 14, -2, 14, -2, 12, -3, 12, -3, 14, -4, 14, -4, 15, -8, 15, -8, 14, -9, 14, -9, 7, -8, 7, -8, 5, -9, 5, -9, -1, -8, -1, -8, -2, -8, -6, -7, -6, -7, -10, -6, -10, -6, -11, -5, -11, -5, -12, -4, -12)
+
+[node name="hitbox" type="Area2D" parent="."]
+visible = false
+scale = Vector2(0.81699, 0.81699)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="hitbox"]
+polygon = PackedVector2Array(-7.34403, 13.4641, -7.34403, 14.6881, -4.89602, 14.6881, -4.89602, 13.4641, -3.67201, 13.4641, -3.67201, 11.016, -1.224, 11.016, -1.224, 13.4641, 0, 14.6881, 1.224, 14.6881, 2.44801, 13.4641, 3.67201, 12.24, 4.89602, 13.4641, 6.12002, 14.6881, 8.56803, 14.6881, 8.56803, 13.4641, 9.79204, 13.4641, 9.79204, 3.67201, 9.79204, 0, 8.56803, 0, 8.56803, -4.89602, 7.34403, -6.12002, 7.34403, -8.56803, 6.12002, -9.79204, 3.67201, -12.24, -3.67201, -12.24, -3.67201, -11.016, -6.12002, -9.79204, -6.12002, -6.12002, -7.34403, -4.89602, -7.34403, -1.224, -8.56803, 0, -8.56803, 4.89602, -7.34403, 4.89602, -7.34403, 7.34403, -8.56803, 7.34403, -8.56803, 13.4641)
+
+[node name="detection area" type="Area2D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection area"]
+shape = SubResource("CircleShape2D_6attn")
+
+[node name="hurtbox" type="Area2D" parent="."]
+visible = false
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="hurtbox"]
+polygon = PackedVector2Array(0, -13, -5, -13, -9, -9, -10, -1, -10, 13, -8, 15, 8, 15, 10, 13, 10, -1, 9, -9, 5, -13)
+
+[node name="rabbit detection area" type="Area2D" parent="."]
+visible = false
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="rabbit detection area"]
+polygon = PackedVector2Array(-3, -10, 4, -10, 4, -9, 5, -8, 6, -7, 6, -5, 7, -4, 7, -1, 8, 0, 7, 1, 7, 3, 8, 3, 7, 9, -7, 9, -7, 6, -6, 6, -6, 4, -7, 3, -7, 0, -6, -1, -6, -4, -5, -5, -5, -8, -3, -9)
+
+[node name="rabbit explosion area" type="Area2D" parent="."]
+visible = false
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="rabbit explosion area"]
+polygon = PackedVector2Array(-3, -10, 4, -10, 4, -9, 5, -8, 6, -7, 6, -5, 7, -4, 7, -1, 8, 0, 7, 1, 7, 3, 8, 3, 7, 9, -7, 9, -7, 6, -6, 6, -6, 4, -7, 3, -7, 0, -6, -1, -6, -4, -5, -5, -5, -8, -3, -9)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.921715, 0, 0.110371, 1)
+texture = SubResource("GradientTexture2D_obmiq")
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="detection area" to="." method="_on_detection_area_body_entered"]
+[connection signal="area_entered" from="rabbit explosion area" to="." method="_on_rabbit_explosion_area_area_entered"]

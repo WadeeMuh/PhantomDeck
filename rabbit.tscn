@@ -1,0 +1,147 @@
+[gd_scene load_steps=18 format=3 uid="uid://cq45p3taje7n5"]
+
+[ext_resource type="Texture2D" uid="uid://dkq7g8ggc83e2" path="res://characters/rabbit_spritesheet.png" id="1_eqa7p"]
+[ext_resource type="Script" uid="uid://c6msejffgur7i" path="res://rabbit.gd" id="1_msxim"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8u83"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vnsh"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myibp"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75e0b"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f2u8"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7sjl"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdut2"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msxim"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmu3n"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsnlv"]
+atlas = ExtResource("1_eqa7p")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdut2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8u83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vnsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myibp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75e0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f2u8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7sjl")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdut2")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msxim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmu3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsnlv")
+}],
+"loop": true,
+"name": &"running",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_msxim"]
+radius = 224.437
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bmu3n"]
+radius = 8.0
+
+[sub_resource type="Gradient" id="Gradient_msxim"]
+offsets = PackedFloat32Array(0, 0.753247)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_msxim"]
+gradient = SubResource("Gradient_msxim")
+fill = 1
+fill_from = Vector2(0.513761, 0.513761)
+
+[node name="rabbit" type="CharacterBody2D"]
+z_index = 2
+platform_floor_layers = 0
+script = ExtResource("1_msxim")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.426547, 0.426547)
+sprite_frames = SubResource("SpriteFrames_kdut2")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="detection_area" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area"]
+shape = SubResource("CircleShape2D_msxim")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 7, 3, 7, 3, 3, 5, 2, 6, 0, 5, -3, 4, -5, -1, -5, -1, -4, 1, -2, 0, -1, 0, 1, -1, 1, -4, 2, -5, 2, -6, 3, -6, 4, -5, 5, -4, 5, -3, 7)
+
+[node name="explosion_area" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="explosion_area"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_bmu3n")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(0.412109, 0.40625)
+color = Color(0.810731, 0.00173694, 0.954761, 1)
+texture = SubResource("GradientTexture2D_msxim")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="detection_area" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="detection_area" to="." method="_on_detection_area_area_exited"]
+[connection signal="area_entered" from="explosion_area" to="." method="_on_explosion_area_area_entered"]
